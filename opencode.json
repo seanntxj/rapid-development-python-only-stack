@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["@dietrichgebert/ponytail"],
+  "agents": {
+    "explore": {
+      "model": "github-copilot/gpt-6-luna"
+    },
+    "general": {
+      "model": "github-copilot/gpt-6-sol"
+    },
+    "build": {
+      "model": "github-copilot/claude-sonnet-5.5"
+    },
+    "research": {
+      "description": "Researches topics and sources",
+      "mode": "subagent",
+      "model": "github-copilot/grok-4.7"
+    }
+  }
+}

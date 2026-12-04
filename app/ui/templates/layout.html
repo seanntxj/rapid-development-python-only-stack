@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} · {{ app_name() }}</title>
+    <link rel="stylesheet" href="/ui/assets/app.css">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar"><a href="/ui/items">{{ app_name() }}</a></header>
+    <main id="main" class="shell">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

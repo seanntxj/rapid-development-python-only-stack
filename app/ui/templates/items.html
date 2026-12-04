@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Items{% endblock %}
+{% block head %}<script type="module" src="/ui/assets/items.js"></script>{% endblock %}
+{% block content %}
+      <h1>Items</h1>
+      <form id="item-form" class="panel">
+        <label for="item-title">Title</label>
+        <input id="item-title" name="title" maxlength="255" required>
+        <label for="item-body">Text</label>
+        <textarea id="item-body" name="body" rows="4" required></textarea>
+        <button type="submit" class="button button-primary">Add item</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      {% if items %}
+      <ul class="items">
+        {% for item in items %}
+        <li class="panel" data-id="{{ item.id }}">
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.body }}</p>
+          {% if item.summary %}<p class="summary"><strong>Summary:</strong> {{ item.summary }}</p>{% endif %}
+          <div class="actions">
+            <button type="button" class="button" data-action="summarize">Summarize</button>
+            <button type="button" class="button button-danger" data-action="delete">Delete</button>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No items yet.</p>
+      {% endif %}
+{% endblock %}
