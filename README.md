@@ -92,7 +92,7 @@ Copy `app/items/` to `app/<feature>/` (`models.py`, `schemas.py`, `api.py`) and 
 
 ## 7. Agent design skills
 
-`.agents/skills/` ships pinned design skills, and `.claude/skills` links to the same folder. OpenCode, Codex, GitHub Copilot, Cursor, Claude Code, Gemini CLI and Antigravity all pick them up from one of those two paths. `AGENTS.md` requires agents to load them before any UI change, so the UI does not end up looking AI-generated. Agents without skill support are told to read the `SKILL.md` files directly.
+`.agents/skills/` ships pinned design skills that OpenCode and GitHub Copilot (including VS Code agent mode) pick up automatically. `AGENTS.md` requires agents to load them before any UI change, so the UI does not end up looking AI-generated. Agents without skill support are told to read the `SKILL.md` files directly. Microsoft 365 Copilot does not read the repo; see `docs/technical-reference.md` for uploading a skill to it by hand.
 
 | Skill | Source | License |
 | --- | --- | --- |
@@ -107,4 +107,4 @@ python3 scripts/skills.py            # re-download the pinned commits
 python3 scripts/skills.py --update   # move the pins to each repo's latest main; review the diff before committing
 ```
 
-To add or drop a skill, edit the lock file and run the script. The browser checks in `design-taste-frontend` need Node 22+ and Chrome; the other skills are instructions only. On Windows, enable symlinks (Developer Mode and `git config core.symlinks true`) before cloning if you use Claude Code.
+To add or drop a skill, edit the lock file and run the script. The browser checks in `design-taste-frontend` need Node 22+ and Chrome; the other skills are instructions only.

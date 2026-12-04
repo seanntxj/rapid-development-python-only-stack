@@ -36,7 +36,7 @@ Browser UI (/ui, Basic auth)      REST API (/api, X-API-Key)
 | `scripts/init.py` | First-time setup (stdlib only) |
 | `scripts/deploy.py` | Cloud Foundry deploy (`uv run deploy`) |
 | `scripts/skills.py` | Re-syncs the pinned agent skills (stdlib only) |
-| `.agents/skills/`, `.agents/skills.lock.json`, `.claude/skills` (symlink) | Vendored design skills that agents must load for UI work, and their pinned commits |
+| `.agents/skills/`, `.agents/skills.lock.json` | Vendored design skills that agents must load for UI work, and their pinned commits |
 | `tests/` | unittest suite; `helpers.py` provides `AppCase` |
 
 ## Adding a feature

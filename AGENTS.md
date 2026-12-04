@@ -18,7 +18,7 @@ Use these docs as your baseline. Do not survey the whole codebase. Only read the
 
 ## 3. UI work loads the design skills
 
-The project ships pinned design skills in `.agents/skills/` (linked as `.claude/skills/` for Claude Code; see `docs/technical-reference.md`). Before any change under `app/ui/` (templates, CSS, JS or page routes), load these with your agent's skill tool. If your tool has no skill support, read `.agents/skills/<id>/SKILL.md` and follow it. This is mandatory, not optional:
+The project ships pinned design skills in `.agents/skills/` (see `docs/technical-reference.md`). Before any change under `app/ui/` (templates, CSS, JS or page routes), load these with your agent's skill tool. If your tool has no skill support, read `.agents/skills/<id>/SKILL.md` and follow it. This is mandatory, not optional:
 
 1. `unslop`: audit the screen and set its direction first.
 2. `emil-design-eng`: component polish, interactions and motion decisions.
