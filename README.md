@@ -89,3 +89,22 @@ The script:
 ## 6. Add a feature
 
 Copy `app/items/` to `app/<feature>/` (`models.py`, `schemas.py`, `api.py`) and add its router to `FEATURE_ROUTERS` in `app/main.py`. It is then served under `/api` (API key) and `/ui/api` (UI login) automatically. If it needs a page, add a template in `app/ui/templates/` and a route in `app/ui/pages.py`. Update `docs/` in the same change (see `AGENTS.md`).
+
+## 7. Agent design skills
+
+`.opencode/skills/` ships pinned design skills that OpenCode loads automatically. `AGENTS.md` requires agents to load them before any UI change, so the UI does not end up looking AI-generated.
+
+| Skill | Source | License |
+| --- | --- | --- |
+| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop), by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 |
+| `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
+| `emil-design-eng`, `animate`, `review-animations`, `break-ui`, `fix-layout-shift`, `mobile-native`, `learn-taste`, `ask-emil` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
+
+Each skill folder keeps its upstream `LICENSE`. The commits are pinned in `.opencode/skills.lock.json`:
+
+```bash
+python3 scripts/skills.py            # re-download the pinned commits
+python3 scripts/skills.py --update   # move the pins to each repo's latest main; review the diff before committing
+```
+
+To add or drop a skill, edit the lock file and run the script. The browser checks in `design-taste-frontend` need Node 22+ and Chrome; the other skills are instructions only.

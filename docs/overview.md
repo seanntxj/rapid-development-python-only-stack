@@ -35,12 +35,14 @@ Browser UI (/ui, Basic auth)      REST API (/api, X-API-Key)
 | `app/ui/templates/`, `app/ui/static/` | `layout.html`, `items.html`, `app.css`, `items.js` |
 | `scripts/init.py` | First-time setup (stdlib only) |
 | `scripts/deploy.py` | Cloud Foundry deploy (`uv run deploy`) |
+| `scripts/skills.py` | Re-syncs the pinned agent skills (stdlib only) |
+| `.opencode/skills/`, `.opencode/skills.lock.json` | Vendored design skills that agents must load for UI work, and their pinned commits |
 | `tests/` | unittest suite; `helpers.py` provides `AppCase` |
 
 ## Adding a feature
 
 1. Copy `app/items/` to `app/<feature>/` and rename the model, schemas and router prefix.
 2. Add the router to `FEATURE_ROUTERS` in `app/main.py`.
-3. Optional page: add a template plus a route in `app/ui/pages.py`. Read data by calling the feature's handler functions, and write through `/ui/api/*` from JS with the `X-UI-Request: 1` header.
+3. Optional page: load the design skills first (`AGENTS.md` rule 3). Add a template plus a route in `app/ui/pages.py`. Read data by calling the feature's handler functions, and write through `/ui/api/*` from JS with the `X-UI-Request: 1` header.
 4. Add new settings to `Settings`, `.env.example` and, if they are required, `scripts/init.py`.
 5. Add tests using `AppCase`, and update these docs.

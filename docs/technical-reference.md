@@ -71,6 +71,7 @@ All routes require `X-API-Key`. The same handlers are also served under `/ui/api
 | `test_ui.py` | UI login, escaping, no-store headers, CSRF checks, assets, OpenAPI hiding |
 | `test_deploy.py` | Env derived from `Settings`, placeholder rejection, `CF_*` validation, package contents |
 | `test_init.py` | `scripts/init.py` writes a `.env` that `Settings` accepts, renames the project, refuses to overwrite |
+| `test_skills.py` | Every skill in `.opencode/skills.lock.json` is pinned to a full commit and present with `SKILL.md` and `LICENSE` |
 
 ## Scripts
 
@@ -83,6 +84,11 @@ All routes require `X-API-Key`. The same handlers are also served under `/ui/api
   - PATCHes the app's environment variables through `cf curl`: every `Settings` field, with unset fields set to null so they are removed.
   - Runs `cf push` with a generated manifest: `python_buildpack`, `cflinuxfs5`, 1 instance, uvicorn on `$PORT`, HTTP health check on `/health`.
   - Verifies `/health`, the 401 responses for `/api` and `/ui`, and the API key.
+- `python3 scripts/skills.py [--update]` (stdlib only): for each repo in `.opencode/skills.lock.json`, downloads the pinned commit's tarball from GitHub and replaces `.opencode/skills/<id>/` with the listed subfolder plus the repo's root `LICENSE`. It fails if a folder has no `SKILL.md`. `--update` first moves every pin to the repo's latest `main`. It only touches the skill IDs in the lock file.
+
+## Agent skills
+
+`.opencode/skills/` is committed, so OpenCode discovers the skills on clone, and they override any global copies with the same ID. Rule 3 in `AGENTS.md` makes them mandatory for UI work and sets their order. `design-taste-frontend` targets public marketing pages; on app screens agents use only its copy rules and "Never" list. Its scripts need Node 22+ and Chrome. Its `Stop` hook is Claude Code-only and does nothing in OpenCode. The deploy package contains `app/` only, so skills never reach CF.
 
 ## Deployment notes
 

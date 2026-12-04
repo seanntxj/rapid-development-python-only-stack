@@ -16,7 +16,22 @@ Use these docs as your baseline. Do not survey the whole codebase. Only read the
 - **LLM calls only through the `LLM` dependency** (`app/llm.py`). Model names come from settings, never from literals in code.
 - **Database sessions only through the `DB` dependency** (`app/db.py`). New models must be imported by their feature's `api.py` so `create_all` sees them.
 
-## 3. Keep the docs current
+## 3. UI work loads the design skills
+
+The project ships pinned design skills in `.opencode/skills/` (see `docs/technical-reference.md`). Before any change under `app/ui/` (templates, CSS, JS or page routes), load these with the `skill` tool. This is mandatory, not optional:
+
+1. `unslop`: audit the screen and set its direction first.
+2. `emil-design-eng`: component polish, interactions and motion decisions.
+3. `design-taste-frontend`: this skill is for public marketing sites. On app screens (the default here) use only its copy rules (`references/copy*.md`) and its "Never" list. Run its full workflow (deal scripts, `assets/` kit, `starter.html`, browser gate) only when the user asks for a public landing or marketing page.
+
+While working:
+- Adding or changing motion: load `animate`. Phone layouts or touch: load `mobile-native`. Unsure which skill fits: load `ask-emil`.
+- Before you finish: run `break-ui` on the changed screen, `review-animations` if motion changed, and `fix-layout-shift` for a new page.
+- At the end of a session with design corrections from the user: run `learn-taste` so they are saved to `DESIGN.md`.
+
+When the skills disagree, follow this order: the house structure in rule 2 (dumb UI, Jinja plus vanilla JS, no build step, no new frontend dependencies without asking) wins, then `unslop`, then Emil's skills, then `design-taste-frontend`. Never start a paid image generation without asking the user. Tell every subagent that does UI work to load the same skills.
+
+## 4. Keep the docs current
 
 Any change that alters behavior described in those docs must update them **in the same change**. That includes:
 - routes
@@ -30,11 +45,11 @@ Any change that alters behavior described in those docs must update them **in th
 - Never put secret values in the docs. List variable names only, and never read `.env` to document them.
 - Mention the doc updates in your final summary.
 
-## 4. Verify
+## 5. Verify
 
 Run `uv run python -m unittest` and `uv run ruff check && uv run ruff format --check` before you finish. New routes need a test in `tests/` that uses `tests/helpers.py` (`AppCase`), which provides a temporary database and a mocked LLM.
 
-## 5. Delegate to subagents
+## 6. Delegate to subagents
 
 Always try to split work across subagents before you do it yourself.
 
@@ -46,5 +61,5 @@ Always try to split work across subagents before you do it yourself.
 - When a new agent is added to `opencode.json`, use it for the work it is described for. You do not need to edit this file.
 - Break the task into independent units, such as a backend module, UI, tests or docs. Run units in parallel when they do not touch the same files.
 - Give every subagent full context: the goal, the relevant paths from the docs, constraints, and what it should report back. Subagents start with no memory of your conversation.
-- Your role is to coordinate. Plan the work, delegate it, review the results, resolve conflicts, run the tests, and make sure the docs are updated (rule 3).
+- Your role is to coordinate. Plan the work, delegate it, review the results, resolve conflicts, run the tests, and make sure the docs are updated (rule 4).
 - Do the work yourself only when it is trivial (a one-file edit of a few lines), or when splitting it would cost more than it saves.

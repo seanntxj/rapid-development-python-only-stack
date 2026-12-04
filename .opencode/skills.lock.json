@@ -1,0 +1,27 @@
+{
+  "heydamir/unslop": {
+    "commit": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+    "skills": {
+      "unslop": "skills/unslop"
+    }
+  },
+  "Leonxlnx/taste-skill": {
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "skills": {
+      "design-taste-frontend": "skills/taste-skill"
+    }
+  },
+  "emilkowalski/skills": {
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "skills": {
+      "emil-design-eng": "skills/emil-design-eng",
+      "animate": "skills/animate",
+      "review-animations": "skills/review-animations",
+      "break-ui": "skills/break-ui",
+      "fix-layout-shift": "skills/fix-layout-shift",
+      "mobile-native": "skills/mobile-native",
+      "learn-taste": "skills/learn-taste",
+      "ask-emil": "skills/ask-emil"
+    }
+  }
+}
