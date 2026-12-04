@@ -1,4 +1,4 @@
-"""Sync the pinned agent skills in .opencode/skills.lock.json into .opencode/skills/.
+"""Sync the pinned agent skills in .agents/skills.lock.json into .agents/skills/.
 
 Standard library only:
   python3 scripts/skills.py            # re-download the pinned commits
@@ -15,8 +15,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOCK = ROOT / ".opencode" / "skills.lock.json"
-SKILLS = ROOT / ".opencode" / "skills"
+LOCK = ROOT / ".agents" / "skills.lock.json"
+SKILLS = ROOT / ".agents" / "skills"
 
 
 def fetch(url: str, accept: str = "*/*") -> bytes:

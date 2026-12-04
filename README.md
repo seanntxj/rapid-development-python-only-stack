@@ -92,7 +92,7 @@ Copy `app/items/` to `app/<feature>/` (`models.py`, `schemas.py`, `api.py`) and 
 
 ## 7. Agent design skills
 
-`.opencode/skills/` ships pinned design skills that OpenCode loads automatically. `AGENTS.md` requires agents to load them before any UI change, so the UI does not end up looking AI-generated.
+`.agents/skills/` ships pinned design skills, and `.claude/skills` links to the same folder. OpenCode, Codex, GitHub Copilot, Cursor, Claude Code, Gemini CLI and Antigravity all pick them up from one of those two paths. `AGENTS.md` requires agents to load them before any UI change, so the UI does not end up looking AI-generated. Agents without skill support are told to read the `SKILL.md` files directly.
 
 | Skill | Source | License |
 | --- | --- | --- |
@@ -100,11 +100,11 @@ Copy `app/items/` to `app/<feature>/` (`models.py`, `schemas.py`, `api.py`) and 
 | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
 | `emil-design-eng`, `animate`, `review-animations`, `break-ui`, `fix-layout-shift`, `mobile-native`, `learn-taste`, `ask-emil` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 
-Each skill folder keeps its upstream `LICENSE`. The commits are pinned in `.opencode/skills.lock.json`:
+Each skill folder keeps its upstream `LICENSE`. The commits are pinned in `.agents/skills.lock.json`:
 
 ```bash
 python3 scripts/skills.py            # re-download the pinned commits
 python3 scripts/skills.py --update   # move the pins to each repo's latest main; review the diff before committing
 ```
 
-To add or drop a skill, edit the lock file and run the script. The browser checks in `design-taste-frontend` need Node 22+ and Chrome; the other skills are instructions only.
+To add or drop a skill, edit the lock file and run the script. The browser checks in `design-taste-frontend` need Node 22+ and Chrome; the other skills are instructions only. On Windows, enable symlinks (Developer Mode and `git config core.symlinks true`) before cloning if you use Claude Code.

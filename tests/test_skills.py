@@ -13,3 +13,6 @@ class SkillsTests(unittest.TestCase):
                 with self.subTest(skill_id):
                     self.assertTrue((skills.SKILLS / skill_id / "SKILL.md").is_file())
                     self.assertTrue((skills.SKILLS / skill_id / "LICENSE").is_file())
+
+    def test_claude_code_path_links_to_the_shared_skills(self):
+        self.assertEqual((skills.ROOT / ".claude" / "skills").resolve(), skills.SKILLS.resolve())

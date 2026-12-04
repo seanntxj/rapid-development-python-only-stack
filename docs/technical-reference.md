@@ -71,7 +71,7 @@ All routes require `X-API-Key`. The same handlers are also served under `/ui/api
 | `test_ui.py` | UI login, escaping, no-store headers, CSRF checks, assets, OpenAPI hiding |
 | `test_deploy.py` | Env derived from `Settings`, placeholder rejection, `CF_*` validation, package contents |
 | `test_init.py` | `scripts/init.py` writes a `.env` that `Settings` accepts, renames the project, refuses to overwrite |
-| `test_skills.py` | Every skill in `.opencode/skills.lock.json` is pinned to a full commit and present with `SKILL.md` and `LICENSE` |
+| `test_skills.py` | Every skill in `.agents/skills.lock.json` is pinned to a full commit and present with `SKILL.md` and `LICENSE`; `.claude/skills` resolves to `.agents/skills` |
 
 ## Scripts
 
@@ -84,11 +84,22 @@ All routes require `X-API-Key`. The same handlers are also served under `/ui/api
   - PATCHes the app's environment variables through `cf curl`: every `Settings` field, with unset fields set to null so they are removed.
   - Runs `cf push` with a generated manifest: `python_buildpack`, `cflinuxfs5`, 1 instance, uvicorn on `$PORT`, HTTP health check on `/health`.
   - Verifies `/health`, the 401 responses for `/api` and `/ui`, and the API key.
-- `python3 scripts/skills.py [--update]` (stdlib only): for each repo in `.opencode/skills.lock.json`, downloads the pinned commit's tarball from GitHub and replaces `.opencode/skills/<id>/` with the listed subfolder plus the repo's root `LICENSE`. It fails if a folder has no `SKILL.md`. `--update` first moves every pin to the repo's latest `main`. It only touches the skill IDs in the lock file.
+- `python3 scripts/skills.py [--update]` (stdlib only): for each repo in `.agents/skills.lock.json`, downloads the pinned commit's tarball from GitHub and replaces `.agents/skills/<id>/` with the listed subfolder plus the repo's root `LICENSE`. It fails if a folder has no `SKILL.md`. `--update` first moves every pin to the repo's latest `main`. It only touches the skill IDs in the lock file.
 
 ## Agent skills
 
-`.opencode/skills/` is committed, so OpenCode discovers the skills on clone, and they override any global copies with the same ID. Rule 3 in `AGENTS.md` makes them mandatory for UI work and sets their order. `design-taste-frontend` targets public marketing pages; on app screens agents use only its copy rules and "Never" list. Its scripts need Node 22+ and Chrome. Its `Stop` hook is Claude Code-only and does nothing in OpenCode. The deploy package contains `app/` only, so skills never reach CF.
+`.agents/skills/` is committed, and `.claude/skills` is a committed symlink to it, so the skills are found on clone by:
+
+| Tool | Reads `AGENTS.md` | Finds the skills through |
+|---|---|---|
+| OpenCode | yes | `.agents/skills`, plus `"skills": ["./.agents/skills"]` in `opencode.json`, which beats personal global copies with the same ID |
+| Codex, Gemini CLI, Antigravity | Codex yes; Gemini reads `GEMINI.md` by default | `.agents/skills` |
+| GitHub Copilot, Cursor | yes | `.agents/skills` and `.claude/skills` (the same files twice) |
+| Claude Code | yes, when there is no `CLAUDE.md` | `.claude/skills` (symlink) |
+
+Agents without skill support follow rule 3's fallback and read `.agents/skills/<id>/SKILL.md` directly. On Windows, git checks the symlink out as a plain file unless symlinks are enabled (Developer Mode and `core.symlinks=true`), which only affects Claude Code.
+
+Rule 3 in `AGENTS.md` makes the skills mandatory for UI work and sets their order. `design-taste-frontend` targets public marketing pages; on app screens agents use only its copy rules and "Never" list. Its scripts need Node 22+ and Chrome. Its Claude Code `Stop` hook runs `scripts/gate.mjs`, which exits at once unless a taste-skill build was armed with `start.mjs`. The deploy package contains `app/` only, so skills never reach CF.
 
 ## Deployment notes
 
